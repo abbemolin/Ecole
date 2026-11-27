@@ -64,24 +64,27 @@ function ClassGroup({ label, students, navigate, notedIds, commentedIds, trimest
             const moys = moyennesMap[s.id] ?? {}
             return (
               <button key={s.id} onClick={() => navigate(`/eleves/${s.id}`)}
-                className="w-full flex items-start justify-between bg-white border border-black/5 rounded-xl px-4 py-3 hover:border-[#192848]/20 hover:shadow-sm transition-all text-left group">
-                {/* Avatar + nom */}
-                <div className="flex items-center gap-3 flex-shrink-0">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${hasNote ? 'bg-emerald-50' : 'bg-[#192848]/8'}`}>
-                    <span className={`font-semibold text-xs ${hasNote ? 'text-emerald-600' : 'text-[#192848]'}`}>
-                      {s.first_name?.[0]}{s.last_name?.[0]}
-                    </span>
+                className="w-full flex flex-col bg-white border border-black/5 rounded-xl px-4 py-3 hover:border-[#192848]/20 hover:shadow-sm transition-all text-left group">
+                {/* Ligne 1 : avatar + nom + flèche */}
+                <div className="flex items-center justify-between w-full">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${hasNote ? 'bg-emerald-50' : 'bg-[#192848]/8'}`}>
+                      <span className={`font-semibold text-xs ${hasNote ? 'text-emerald-600' : 'text-[#192848]'}`}>
+                        {s.first_name?.[0]}{s.last_name?.[0]}
+                      </span>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-semibold text-[#1a1814] text-sm truncate">{s.last_name} {s.first_name}</p>
+                      {s.schools?.name && <p className="text-[10px] text-[#9a9080] mt-0.5 truncate">{s.schools.name}</p>}
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-semibold text-[#1a1814] text-sm">{s.last_name} {s.first_name}</p>
-                    {s.schools?.name && <p className="text-[10px] text-[#9a9080] mt-0.5">{s.schools.name}</p>}
-                  </div>
+                  <ChevronRight size={14} className="text-[#d8d3c8] group-hover:text-[#192848] transition-colors flex-shrink-0 ml-2" />
                 </div>
 
-                {/* Droite : badges note/appréciation + moyennes */}
-                <div className="flex flex-col items-end gap-1.5 ml-2">
-                  {/* Badges note / appréciation */}
-                  <div className="flex items-center gap-1.5">
+                {/* Ligne 2 : badges note/appréciation + moyennes */}
+                <div className="flex items-center justify-between mt-2 w-full gap-2">
+                  {/* Note / Appréciation */}
+                  <div className="flex items-center gap-1 flex-wrap">
                     {hasNote
                       ? <span className="flex items-center gap-1 text-[10px] font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200"><BookOpen size={10} /> Note</span>
                       : <span className="text-[10px] text-[#c8c0b0] bg-[#f8f6f2] px-2 py-0.5 rounded-full border border-black/5">Sans note</span>
@@ -90,10 +93,9 @@ function ClassGroup({ label, students, navigate, notedIds, commentedIds, trimest
                       ? <span className="flex items-center gap-1 text-[10px] font-medium text-violet-600 bg-violet-50 px-2 py-0.5 rounded-full border border-violet-200"><MessageSquare size={10} /> Appréciation</span>
                       : <span className="text-[10px] text-[#c8c0b0] bg-[#f8f6f2] px-2 py-0.5 rounded-full border border-black/5">Sans appréciation</span>
                     }
-                    <ChevronRight size={14} className="text-[#d8d3c8] group-hover:text-[#192848] transition-colors" />
                   </div>
-                  {/* Badges moyennes T1 / T2 / T3 */}
-                  <div className="flex items-center gap-1">
+                  {/* Moyennes T1 / T2 / T3 */}
+                  <div className="flex items-center gap-1 flex-shrink-0">
                     {TERMS.map(t => (
                       <MoyBadge key={t} term={t} moy={moys[t] ?? null} />
                     ))}
